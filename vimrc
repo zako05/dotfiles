@@ -58,10 +58,20 @@ filetype plugin indent on
 let mapleader = " "
 
 " Formatting every time save a file
+function! s:FormatBuffer()
+  if exists('*CocHasProvider') && CocHasProvider('format')
+    try
+      silent call CocAction('format')
+    catch
+    endtry
+  endif
+endfunction
+
 augroup Formatting
   autocmd!
-  autocmd BufWritePre *.js,*.jsx,*.ts,*.tsx,*.json,*.css,*.scss,*.html silent call CocAction('format')
+  autocmd BufWritePre *.js,*.jsx,*.ts,*.tsx,*.json,*.css,*.scss,*.html call s:FormatBuffer()
 augroup END
+
 let g:gutentags_ctags_executable = '/opt/homebrew/bin/ctags'
 
 " }}}
