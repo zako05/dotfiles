@@ -119,6 +119,14 @@ noremap <Leader>ct :!ctags -R --exclude=.git --exclude=node_modules --fields=+l 
 nmap ,cs :let @+=expand("%")<CR>
 nmap ,cl :let @+=expand("%:p")<CR>
 
+" vim-test (use vimux inside tmux, fall back to built-in terminal outside tmux)
+let test#strategy = !empty($TMUX) ? 'vimux' : 'vimterminal'
+nnoremap <silent> <Leader>rn :TestNearest<CR>
+nnoremap <silent> <Leader>rf :TestFile<CR>
+nnoremap <silent> <Leader>rs :TestSuite<CR>
+nnoremap <silent> <Leader>rl :TestLast<CR>
+nnoremap <silent> <Leader>rv :TestVisit<CR>
+
 "Use <Tab> and <S-Tab> to navigate the completion list
 inoremap <expr> <Tab> coc#pum#visible() ? coc#pum#next(1) : "\<Tab>"
 inoremap <expr> <S-Tab> coc#pum#visible() ? coc#pum#prev(1) : "\<S-Tab>"

@@ -57,6 +57,8 @@ Plug 'neoclide/coc.nvim', {'branch': 'release'}
 " testing
 " -----
 " vim wrapper for running tests on different granularities
-Plug 'janko/vim-test' " 
+Plug 'vim-test/vim-test'
+" run commands/tests in a dedicated tmux pane
+Plug 'preservim/vimux'
 
 call plug#end()
