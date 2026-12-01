@@ -58,10 +58,20 @@ filetype plugin indent on
 let mapleader = " "
 
 " Formatting every time save a file
+function! s:FormatBuffer()
+  if exists('*CocHasProvider') && CocHasProvider('format')
+    try
+      silent call CocAction('format')
+    catch
+    endtry
+  endif
+endfunction
+
 augroup Formatting
   autocmd!
-  autocmd BufWritePre *.js,*.jsx,*.ts,*.tsx,*.json,*.css,*.scss,*.html silent call CocAction('format')
+  autocmd BufWritePre *.js,*.jsx,*.ts,*.tsx,*.json,*.css,*.scss,*.html call s:FormatBuffer()
 augroup END
+
 let g:gutentags_ctags_executable = '/opt/homebrew/bin/ctags'
 
 " }}}
@@ -108,6 +118,14 @@ noremap <Leader>ct :!ctags -R --exclude=.git --exclude=node_modules --fields=+l 
 " (https://vim.fandom.com/wiki/Copy_filename_to_clipboard) 
 nmap ,cs :let @+=expand("%")<CR>
 nmap ,cl :let @+=expand("%:p")<CR>
+
+" vim-test (use vimux inside tmux, fall back to built-in terminal outside tmux)
+let test#strategy = !empty($TMUX) ? 'vimux' : 'vimterminal'
+nnoremap <silent> <Leader>rn :TestNearest<CR>
+nnoremap <silent> <Leader>rf :TestFile<CR>
+nnoremap <silent> <Leader>rs :TestSuite<CR>
+nnoremap <silent> <Leader>rl :TestLast<CR>
+nnoremap <silent> <Leader>rv :TestVisit<CR>
 
 "Use <Tab> and <S-Tab> to navigate the completion list
 inoremap <expr> <Tab> coc#pum#visible() ? coc#pum#next(1) : "\<Tab>"
