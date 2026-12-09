@@ -8,7 +8,7 @@ tmux() {
 }
 
 # Configuration variables
-readonly SESSION=(dotfiles todos job articles todos-native ironash pigeonclaw conduit hackerrank epic js-bootcamp playwright-course)
+readonly SESSION=(dotfiles todos job zdocs05 todos-native ironash pigeonclaw conduit hackerrank epic js-bootcamp playwright-course)
 readonly DEFAULT_GITHUB_USER="zako05"
 
 # --- Helper Functions ---
@@ -93,28 +93,43 @@ set_session () {
       [[ ! -f "$ideas_file" ]] && touch "$ideas_file"
 
       new_window "$session_name" 1 "$session_name-dev" "$year_dir"
-      tmux send-keys -t "$session_name:1" "vim \"$latest_file\"" C-m
-      tmux split-window -t "$session_name:1" -v -c "$year_dir"
+      tmux send-keys -t "$session_name:1.1" "vim \"$latest_file\"" C-m
+      tmux split-window -t "$session_name:1.1" -v -c "$year_dir"
       tmux send-keys -t "$session_name:1.2" "vim \"$ideas_file\"" C-m
+      tmux split-window -t "$session_name:1.1" -h -c "$project_dir"
+      tmux split-window -t "$session_name:1.3" -h -c "$project_dir"
       new_window "$session_name" 2 "$session_name-sm" "$project_dir"
       tmux send-keys -t "$session_name:2" "vim sm.todo.md" C-m
       ;;
 
     "job")
       parent_dir="$HOME/workspace/$session_name"
-      mkdir -p $parent_dir
+      mkdir -p "$parent_dir"
       get_repo "online-cv" "$parent_dir/online-cv"
+      get_repo "job-hunting" "$parent_dir/job-hunting"
 
       new_window "$session_name" 1 "online-cv" "$parent_dir/online-cv"
+      tmux split-window -t "$session_name:1.1" -v -c "$parent_dir/online-cv"
+      tmux split-window -t "$session_name:1.2" -h -c "$parent_dir/online-cv"
+
+      new_window "$session_name" 2 "job" "$parent_dir/job-hunting"
+      tmux split-window -t "$session_name:2.1" -v -c "$parent_dir/job-hunting"
+      tmux split-window -t "$session_name:2.1" -h -c "$parent_dir/job-hunting"
+      tmux split-window -t "$session_name:2.3" -h -c "$parent_dir/job-hunting"
       ;;
     
-    "articles")
+    "zdocs05")
       parent_dir="$HOME/workspace/$session_name"
       get_repo "$session_name" "$parent_dir"
 
-      new_window "$session_name" 1 "articles" "$parent_dir"
-      tmux split-window -t "$session_name:1" -v -c "$parent_dir" -d
-      new_window "$session_name" 2 "vuepress" "$parent_dir"
+      new_window "$session_name" 1 "docs" "$parent_dir"
+      tmux split-window -t "$session_name:1.1" -v -c "$parent_dir"
+      tmux split-window -t "$session_name:1.1" -h -c "$parent_dir"
+      tmux split-window -t "$session_name:1.3" -h -c "$parent_dir"
+
+      tmux send-keys -t "$session_name:1.1" "vim" C-m
+      tmux send-keys -t "$session_name:1.2" "agy" C-m
+      tmux send-keys -t "$session_name:1.3" "npm run docs:dev" C-m
       ;;
     
     "todos-native")
